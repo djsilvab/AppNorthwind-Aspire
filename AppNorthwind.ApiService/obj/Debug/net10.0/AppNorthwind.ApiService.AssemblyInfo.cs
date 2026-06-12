@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AppNorthwind.ApiService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12e2976a1b1fb09a7bf7bb40c8e0e697c96c9ccc")]
 [assembly: System.Reflection.AssemblyProductAttribute("AppNorthwind.ApiService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AppNorthwind.ApiService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
