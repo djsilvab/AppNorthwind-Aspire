@@ -1,0 +1,16 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.3.2">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>c754f2cb-1deb-463c-8078-9cdd7d3f2b9d</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AppNorthwind.ApiService\AppNorthwind.ApiService.csproj" />
+    <ProjectReference Include="..\AppNorthwind.Web\AppNorthwind.Web.csproj" />
+  </ItemGroup>
+
+</Project>

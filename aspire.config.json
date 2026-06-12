@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "AppNorthwind.AppHost/AppNorthwind.AppHost.csproj"
+  }
+}
