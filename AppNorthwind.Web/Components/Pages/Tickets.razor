@@ -1,0 +1,142 @@
+@page "/tickets"
+@rendermode InteractiveServer
+@inject TicketApiClient TicketApiClient
+
+<PageTitle>Tickets</PageTitle>
+
+<p>This page allows us to see and modify all of the tickets.</p>
+
+@if(errorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+@if(showCreateForm is false)
+{
+    <button type="button" class="btn btn-primary mb-4" 
+            disabled="@isSaving" @onclick="ShowCreateForm">
+        Create Ticket
+    </button>
+}
+else
+{
+    <EditForm Model="newTicket" OnValidSubmit="CreateTicketAsync" class="mb-4">
+       <DataAnnotationsValidator />
+       <ValidationSummary />
+
+       <div class="row g-3 align-items-end">        
+            <div class="col-md-3">
+                <label class="form-label" for="new-title">Title</label>
+                <InputText id="new-title" class="form-control" @bind-Value="newTicket.Title" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="new-description">Description</label>
+                <InputText id="new-description" class="form-control" @bind-Value="newTicket.Description" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="new-priority">Priority</label>
+                <InputNumber id="new-priority" class="form-control" @bind-Value="newTicket.Priority" />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary me-2" disabled="@isSaving">Save Ticket</button>
+                <button type="button" class="btn btn-secondary" disabled="@isSaving" @onclick="CancelCreate">Cancel</button>
+            </div>
+       </div>
+    </EditForm>
+}
+
+@if(tickets is null)
+{
+    <p><em>Loading...</em></p>
+}
+else if(tickets.Count == 0)
+{
+    <p><em>No tickets found.</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Priority</th>
+                <th>Created</th>
+                <th>Completed</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (TicketModel ticket in tickets)
+            {
+                <tr>
+                    <td>@ticket.Id</td>
+                    <td>@ticket.Title</td>
+                    <td>@ticket.Description</td>
+                    <td>@ticket.Priority</td>
+                    <td>@ticket.DateCreated?.ToShortDateString()</td>
+                    <td>@ticket.DateCompleted?.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table> 
+}
+
+@code {
+    private List<TicketModel>? tickets;
+    private string? errorMessage;
+    private TicketInsertModel newTicket = new();
+    private bool isSaving = false;
+    private bool showCreateForm = false;
+
+    override protected async Task OnInitializedAsync()
+    {
+        await LoadTicketsAsync();
+    }
+
+    private async Task LoadTicketsAsync()
+    {
+        try
+        {
+
+            errorMessage = null;
+            tickets = await TicketApiClient.GetTicketsAsync();
+
+        }catch (Exception ex)
+        {
+            errorMessage = $"Failed  to load tickets: {ex.Message}";
+        }
+    }
+
+    private async Task CreateTicketAsync()
+    {
+        try
+        {
+            isSaving = true;
+            errorMessage = null;
+            await TicketApiClient.CreateTicketAsync(newTicket);
+            newTicket = new();
+            showCreateForm = false;
+            await LoadTicketsAsync();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Failed to create ticket: {ex.Message}";
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private void ShowCreateForm()
+    {
+        showCreateForm = true;
+    }
+
+    private void CancelCreate()
+    {        
+        newTicket = new();
+        showCreateForm = false;
+    }
+}
